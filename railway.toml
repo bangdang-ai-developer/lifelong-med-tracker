@@ -1,0 +1,28 @@
+[build]
+builder = "nixpacks"
+
+[deploy]
+healthcheckPath = "/health"
+healthcheckTimeout = 300
+restartPolicyType = "on_failure"
+
+[[services]]
+name = "backend"
+source = "backend/"
+buildCommand = "pip install -r requirements.txt"
+startCommand = "uvicorn app.main:app --host 0.0.0.0 --port $PORT"
+
+[services.backend.variables]
+DATABASE_URL = { source = "postgresql" }
+REDIS_URL = { source = "redis" }
+JWT_SECRET_KEY = { generate = true }
+ENCRYPTION_KEY = { generate = true }
+
+[[services]]
+name = "frontend"
+source = "frontend/"
+buildCommand = "npm install && npm run build"
+startCommand = "npm start"
+
+[services.frontend.variables]
+NEXT_PUBLIC_API_URL = "https://backend-production-url.railway.app"

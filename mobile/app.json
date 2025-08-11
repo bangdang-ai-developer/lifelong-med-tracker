@@ -1,0 +1,89 @@
+{
+  "expo": {
+    "name": "Lifelong Med Tracker",
+    "slug": "lifelong-med-tracker",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.lifelongmedtracker.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "This app needs access to camera to scan medicine invoices and prescriptions",
+        "NSPhotoLibraryUsageDescription": "This app needs access to photo library to save scanned invoices",
+        "NSMicrophoneUsageDescription": "This app needs access to microphone for video recording features",
+        "NSHealthShareUsageDescription": "This app needs access to Health data to track medication adherence",
+        "NSHealthUpdateUsageDescription": "This app needs to update Health data with medication information"
+      },
+      "config": {
+        "usesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#FFFFFF"
+      },
+      "package": "com.lifelongmedtracker.app",
+      "permissions": [
+        "CAMERA",
+        "RECORD_AUDIO",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE",
+        "NOTIFICATIONS",
+        "VIBRATE",
+        "WAKE_LOCK",
+        "RECEIVE_BOOT_COMPLETED",
+        "android.permission.health.READ_HEALTH_DATA_HISTORY",
+        "android.permission.health.WRITE_HEALTH_DATA"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow $(PRODUCT_NAME) to access your camera to scan medicine invoices and prescriptions."
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Allow $(PRODUCT_NAME) to access your photos to save scanned invoices.",
+          "savePhotosPermission": "Allow $(PRODUCT_NAME) to save scanned invoices to your photo library.",
+          "isAccessMediaLocationEnabled": true
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#1976d2",
+          "sounds": [
+            "./assets/notification-sound.wav"
+          ]
+        }
+      ],
+      "expo-secure-store",
+      "expo-file-system"
+    ],
+    "extra": {
+      "apiUrl": "https://your-api-domain.railway.app",
+      "eas": {
+        "projectId": "your-project-id"
+      }
+    },
+    "owner": "your-expo-username"
+  }
+}
